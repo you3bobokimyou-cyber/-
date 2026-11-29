@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8fa">
+<meta name="description" content="시선뉴스 — 대한민국 주요 뉴스를 주제별로 살펴보고 관련 보도를 확인하는 디지털 뉴스룸">
+<title>시선뉴스 — 오늘을 읽는 가장 선명한 시선</title>
+<style>
+:root{--bg:#f7f8fa;--paper:#fff;--ink:#17191d;--muted:#747b86;--line:#e8ebef;--blue:#285be8;--blue2:#eaf0ff;--navy:#101b31;--shadow:0 18px 55px rgba(18,29,50,.08);--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;letter-spacing:-.035em}button,input{font:inherit}a{color:inherit;text-decoration:none}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(247,248,250,.86);backdrop-filter:blur(20px);border-bottom:1px solid rgba(20,30,45,.07)}
+.nav{max-width:1240px;margin:auto;height:72px;padding:0 28px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:26px;font-weight:900;letter-spacing:-2px}.brand b{color:var(--blue)}.navlinks{display:flex;gap:30px;font-size:13px;font-weight:650;color:#515966}.navlinks a:hover{color:var(--blue)}.navright{display:flex;align-items:center;gap:10px}.iconbtn{border:1px solid var(--line);background:#fff;border-radius:50%;width:38px;height:38px;cursor:pointer}.mobilemenu{display:none}
+.container{max-width:1240px;margin:auto;padding:42px 28px 90px}.masthead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:30px}.kicker{font-size:11px;font-weight:850;letter-spacing:.18em;color:var(--blue);text-transform:uppercase}.masthead h1{font-size:clamp(42px,6vw,76px);line-height:.99;letter-spacing:-.075em;margin:15px 0 16px;font-weight:850}.lead{font-size:16px;line-height:1.7;color:#69717e}.edition{text-align:right;color:var(--muted);font-size:12px;line-height:1.8;white-space:nowrap}.edition strong{display:block;color:var(--ink);font-size:14px}
+.hero{display:grid;grid-template-columns:1.5fr .8fr;gap:16px;margin:34px 0 42px}.hero-main{min-height:380px;padding:38px;border-radius:28px;background:linear-gradient(130deg,#111d35 0%,#1d3e78 58%,#416ac0 100%);color:white;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}.hero-main:before{content:"B";position:absolute;right:10px;top:-95px;font-size:390px;line-height:1;font-weight:950;color:rgba(255,255,255,.055);letter-spacing:-.12em}.hero-main>*{position:relative}.hero-label{font-size:11px;letter-spacing:.16em;font-weight:800;color:#bcd0ff}.hero-main h2{font-size:clamp(29px,4vw,48px);line-height:1.16;letter-spacing:-.06em;max-width:690px;margin:17px 0}.hero-main p{color:#d2dcf0;line-height:1.7;max-width:600px;margin:0}.hero-cta{display:inline-flex;align-items:center;gap:8px;margin-top:24px;font-size:13px;font-weight:750;color:#fff}.hero-side{border:1px solid var(--line);border-radius:28px;background:#fff;padding:29px;display:flex;flex-direction:column;justify-content:space-between;min-height:380px}.side-top{display:flex;justify-content:space-between;align-items:center}.live-dot{width:7px;height:7px;background:#21a675;border-radius:50%;display:inline-block;margin-right:7px}.side-top span{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--muted)}.side-number{font-size:66px;font-weight:850;letter-spacing:-.08em;color:#e9edf5;line-height:1}.hero-side h3{font-size:25px;line-height:1.3;letter-spacing:-.055em;margin:12px 0}.hero-side p{font-size:13px;color:var(--muted);line-height:1.7}.textlink{color:var(--blue);font-size:13px;font-weight:750}
+.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px}.searchbox{position:relative;flex:1;min-width:230px}.searchbox input{width:100%;height:48px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:0 16px 0 44px;outline:none}.searchbox input:focus{border-color:#9bb5ff;box-shadow:0 0 0 4px #285be815}.searchbox:before{content:"⌕";position:absolute;left:16px;top:5px;font-size:27px;color:#87909d}.sort{height:48px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:white;color:#555e6c}
+.filters{display:flex;gap:8px;overflow:auto;padding:3px 0 9px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.filter{white-space:nowrap;border:1px solid var(--line);background:#fff;color:#626b78;border-radius:999px;padding:10px 16px;font-size:12px;font-weight:700;cursor:pointer;transition:.2s}.filter.active,.filter:hover{background:var(--ink);border-color:var(--ink);color:white}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:42px 0 18px}.section-head h2{font-size:25px;letter-spacing:-.06em;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:0}.news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.story{background:#fff;border:1px solid #edf0f3;border-radius:20px;padding:22px;min-height:255px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}.story:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.story-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.category{font-size:11px;font-weight:850;color:var(--blue);letter-spacing:.03em}.kind{font-size:10px;color:#8a929e;background:#f2f4f7;padding:5px 8px;border-radius:99px}.story h3{font-size:19px;line-height:1.42;letter-spacing:-.05em;margin:18px 0 10px}.story .summary{font-size:13px;line-height:1.7;color:#747c88;margin:0}.story-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:22px}.byline{font-size:11px;color:#8a929e}.story-actions{display:flex;align-items:center;gap:7px}.save{width:32px;height:32px;border:1px solid var(--line);border-radius:50%;background:#fff;cursor:pointer;color:#69717e}.save.saved{background:var(--blue2);border-color:#d8e3ff;color:var(--blue)}.read{border:0;background:none;color:var(--blue);font-size:12px;font-weight:800;cursor:pointer;padding:8px 0}
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;background:#fff;border:1px solid var(--line);border-radius:20px;color:var(--muted)}
+.editorial{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}.editorial-card{background:#eef2f8;border-radius:20px;padding:25px}.editorial-card:nth-child(2){background:#f0f0f6}.editorial-card small{font-size:10px;letter-spacing:.13em;font-weight:850;color:var(--blue)}.editorial-card h3{font-size:20px;line-height:1.35;letter-spacing:-.05em;margin:12px 0}.editorial-card p{font-size:13px;line-height:1.7;color:#69717e;margin:0}
+.about{margin-top:55px;padding:28px;border:1px solid var(--line);border-radius:22px;background:#fff}.about h2{font-size:19px;margin:0 0 10px}.about p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}.footer{margin-top:30px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#89919d;font-size:11px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(8,15,27,.55);backdrop-filter:blur(7px);z-index:60;display:none;align-items:center;justify-content:center;padding:20px}.modal-backdrop.open{display:flex}.modal{width:min(720px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:24px;padding:34px;box-shadow:0 30px 90px #0003}.modal-close{float:right;border:1px solid var(--line);background:white;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:18px}.modal .category{display:block;margin-top:15px}.modal h2{font-size:clamp(25px,4vw,38px);line-height:1.25;letter-spacing:-.06em;margin:15px 0}.modal-meta{font-size:12px;color:var(--muted);padding-bottom:20px;border-bottom:1px solid var(--line)}.modal-body{font-size:15px;line-height:1.95;color:#414956;white-space:pre-line}.modal-note{margin-top:24px;background:#f4f6fa;border-radius:13px;padding:14px;font-size:11px;color:#717b89;line-height:1.7}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.hero-side{min-height:240px}.news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.navlinks{gap:17px}}
+@media(max-width:600px){.nav{height:62px;padding:0 17px}.navlinks{display:none}.mobilemenu{display:block}.container{padding:30px 16px 65px}.masthead{display:block}.masthead h1{font-size:48px}.edition{text-align:left;margin-top:17px}.hero-main{min-height:330px;padding:25px}.hero-side{min-height:250px;padding:23px}.news-grid{grid-template-columns:1fr}.story{min-height:220px}.section-head h2{font-size:22px}.editorial{grid-template-columns:1fr}.modal{padding:24px}.footer{display:block;line-height:2}}
+</style>
+</head>
+<body>
+<header class="topbar"><nav class="nav">
+<a class="brand" href="#">시선<b>뉴스</b></a>
+<div class="navlinks"><a href="#latest">뉴스룸</a><a href="#editors">에디터 노트</a><a href="#saved">스크랩</a><a href="#about">소개</a></div>
+<div class="navright"><button class="iconbtn" id="topSearch" aria-label="검색">⌕</button><button class="iconbtn mobilemenu" id="menuBtn" aria-label="메뉴">☰</button></div>
+</nav></header>
+<main class="container">
+<section class="masthead">
+<div><div class="kicker">대한민국 디지털 뉴스룸</div><h1>세상을 읽는<br>가장 선명한 시선.</h1><div class="lead">복잡한 이슈는 간결하게, 중요한 맥락은 깊이 있게.<br>오늘의 흐름을 이해하는 새로운 뉴스 경험.</div></div>
+<div class="edition"><strong id="today">TODAY · BRIEFING</strong>대한민국 주요 뉴스 주제와 관점의 아카이브<br>읽고, 질문하고, 더 넓게 생각하기.</div>
+</section>
+<section class="hero">
+<a class="hero-main" href="#latest"><div class="hero-label">오늘의 뉴스 브리핑</div><h2>헤드라인 너머의 맥락까지,<br>한눈에 읽다.</h2><p>정치·경제·과학·문화의 주요 주제를 큐레이션하고, 더 깊은 보도로 이어지는 길을 안내합니다.</p><span class="hero-cta">오늘의 뉴스 살펴보기 <b>↗</b></span></a>
+<div class="hero-side"><div class="side-top"><span><i class="live-dot"></i>THE 시선뉴스 편집 기준</span><span>01 / 02</span></div><div><div class="side-number">01</div><h3>빠른 소비보다<br>정확한 이해를 위해.</h3><p>각 주제의 핵심을 먼저 살펴보고, 실제 보도는 여러 언론사의 원문을 비교해 확인할 수 있도록 구성했습니다.</p><a class="textlink" href="#about">편집 원칙 읽기 ↗</a></div></div>
+</section>
+<div class="toolbar" id="latest"><div class="searchbox"><input id="search" type="search" placeholder="기사 주제, 키워드, 기자 이름 검색" aria-label="뉴스 검색"></div><select class="sort" id="sort" aria-label="정렬"><option value="default">추천순</option><option value="title">제목순</option><option value="category">분야순</option></select></div>
+<div class="filters" id="filters"></div>
+<div class="section-head"><h2>뉴스룸</h2><p id="count">전체 주제</p></div>
+<div class="news-grid" id="newsGrid"></div>
+<section id="editors">
+<div class="section-head"><h2>에디터 노트</h2><p>편집부에서 전합니다</p></div>
+<div class="editorial">
+<div class="editorial-card"><small>HOW TO READ</small><h3>하나의 헤드라인만으로<br>결론 내리지 않기</h3><p>같은 사건도 매체와 관점에 따라 강조점이 달라질 수 있습니다. 원문과 근거를 함께 확인하고, 사실과 해석을 구분해 읽어보세요.</p></div>
+<div class="editorial-card"><small>EDITORIAL PROMISE</small><h3>확인되지 않은 정보는<br>사실처럼 쓰지 않습니다</h3><p>이 사이트의 글은 주제 이해를 돕는 편집용 설명 콘텐츠입니다. 실시간 속보나 취재 보도가 아니며, 최신 사실은 연결된 보도에서 확인해야 합니다.</p></div>
+</div>
+</section>
+<section id="saved"><div class="section-head"><h2>내 스크랩</h2><p>현재 사용 중인 브라우저에 저장됩니다</p></div><div class="news-grid" id="savedGrid"></div></section>
+<section class="about" id="about"><h2>시선뉴스 — 편집 원칙</h2><p>BRIEF는 뉴스 주제를 탐색하고 관련 보도로 이동할 수 있도록 만든 독립형 웹사이트 시안입니다. 아래 카드의 제목과 요약은 주제 안내를 위한 편집용 콘텐츠이며, 실제 최신 기사나 취재 결과를 의미하지 않습니다. 각 카드의 ‘관련 기사 보기’를 누르면 네이버 뉴스에서 해당 주제의 관련 보도를 검색합니다. 기자 이름은 사이트 디자인을 위한 가상 필진 페르소나이며 실제 언론인이나 취재원을 나타내지 않습니다. 사실 확인이 필요한 정보는 복수의 신뢰할 수 있는 출처를 통해 확인하세요.</p></section>
+<footer class="footer"><span>© 2026 시선뉴스. ALL RIGHTS RESERVED.</span><span>핵심은 정확하게, 관점은 넓게.</span></footer>
+</main>
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><article class="modal"><button class="modal-close" id="modalClose" aria-label="닫기">×</button><span class="category" id="modalCategory"></span><h2 id="modalTitle"></h2><div class="modal-meta" id="modalMeta"></div><div class="modal-body" id="modalBody"></div><div class="modal-note">이 글은 주제 이해를 돕기 위한 편집용 설명입니다. 실시간 취재 기사나 최신 사실 보도가 아닙니다. 구체적인 최신 정보는 아래 관련 보도 검색에서 확인하세요.<br><br><a class="textlink" id="modalExternal" href="#" target="_blank" rel="noopener">네이버 뉴스에서 관련 기사 보기 ↗</a></div></article></div>
+<script>
+const stories=[
+["정치","정책 결정은 우리 일상에 어떤 영향을 줄까","정책은 발표되는 순간 끝나는 것이 아니라 예산과 제도, 현장의 실행을 거쳐 생활 속 변화로 이어진다. 정책을 읽을 때는 대상과 비용, 시행 시점, 평가 기준을 함께 살펴볼 필요가 있다.","정책의 배경과 영향을 이해하기 위한 기본 관점을 정리했다.","정치·사회","서윤재"],
+["정치","국회에서 법이 만들어지는 과정","법률안 발의부터 상임위원회 심사, 본회의 의결과 공포까지. 각 단계가 존재하는 이유와 시민이 의견을 전달할 수 있는 통로를 살펴본다.","입법 절차의 핵심 단계와 견제 장치를 알아본다.","국회 법률 제정","강민서"],
+["경제","금리 변화가 가계와 기업에 미치는 영향","금리는 대출 이자뿐 아니라 소비와 투자, 환율, 자산시장에도 영향을 준다. 기준금리와 시장금리의 차이, 변화가 전달되는 경로를 정리했다.","금리의 기본 개념과 경제 전반으로 이어지는 연결고리를 설명한다.","금리 경제 영향","이도현"],
+["경제","물가를 볼 때 소비자물가지수만 보면 될까","평균 물가와 개인이 체감하는 물가는 다를 수 있다. 품목별 지출 비중과 가격 변동, 장바구니 구성의 차이를 함께 이해해야 한다.","물가 지표를 해석할 때 확인해야 할 기준을 소개한다.","소비자물가지수 물가","김하린"],
+["경제","반도체 산업이 세계 경제에서 중요한 이유","반도체는 스마트폰과 자동차부터 데이터센터와 인공지능까지 폭넓게 쓰인다. 설계·제조·장비·소재가 연결된 공급망의 특징을 알아본다.","반도체 산업 구조와 공급망의 의미를 살펴본다.","반도체 산업 공급망","정우진"],
+["사회","인공지능 시대, 개인정보 보호의 기준","AI 서비스가 편리해질수록 데이터 수집과 활용의 투명성이 중요해진다. 어떤 정보가 수집되는지, 왜 필요한지, 이용자가 통제할 방법이 있는지 살펴본다.","개인정보를 안전하게 다루기 위한 핵심 질문을 정리했다.","인공지능 개인정보 보호","한지수"],
+["사회","청소년의 디지털 미디어 이용과 균형","디지털 미디어는 학습과 소통의 도구인 동시에 시간 관리와 정보 판별을 요구한다. 이용 시간만이 아니라 사용 목적과 수면, 일상 리듬을 함께 살펴야 한다.","건강한 미디어 이용 환경을 만드는 요소를 알아본다.","청소년 디지털 미디어","박시온"],
+["사회","도시의 교통 정책은 어떻게 바뀌고 있을까","대중교통과 보행, 자전거, 자동차 정책은 도시 구조와 환경에 영향을 준다. 이동권과 안전, 효율성을 함께 고려하는 접근이 필요하다.","도시 교통을 바라보는 주요 정책 기준을 정리한다.","도시 교통 정책","최유나"],
+["과학·IT","생성형 AI는 어떻게 문장을 만들어낼까","대규모 언어 모델은 학습한 패턴을 바탕으로 다음에 올 토큰을 예측하며 문장을 생성한다. 그럴듯한 답변과 검증된 사실이 항상 같지는 않다는 점도 중요하다.","생성형 AI의 작동 원리와 한계를 쉽게 설명한다.","생성형 AI 원리","윤태오"],
+["과학·IT","양자컴퓨터는 기존 컴퓨터와 무엇이 다를까","양자컴퓨터는 큐비트와 중첩, 얽힘 같은 양자역학적 성질을 계산에 활용한다. 모든 문제에서 더 빠른 것은 아니며 특정 문제에서 가능성을 연구 중이다.","양자컴퓨터의 핵심 개념과 현실적인 기대를 구분한다.","양자컴퓨터 원리","임서현"],
+["과학·IT","기후변화를 이해하는 핵심 데이터","기온 평균뿐 아니라 해수면, 빙하, 강수 패턴, 극한 기상 등 다양한 관측 자료를 함께 봐야 한다. 장기 추세와 단기 변동을 구별하는 것도 중요하다.","기후 과학에서 활용되는 주요 관측 지표를 살펴본다.","기후변화 과학 데이터","차은결"],
+["과학·IT","우주 탐사는 왜 달을 다시 주목할까","달은 지구와 가까운 탐사 대상이자 우주 환경에서 장기 체류 기술을 시험할 장소로 주목받는다. 과학 연구와 국제 협력, 비용 문제를 함께 살펴본다.","달 탐사의 과학적·기술적 의미를 정리했다.","달 탐사 우주 개발","백도윤"],
+["과학·IT","배터리 기술의 다음 과제는 무엇일까","배터리 연구는 에너지 밀도뿐 아니라 안전성, 수명, 충전 속도, 원료 공급과 재활용을 함께 개선하는 방향으로 진행된다.","차세대 배터리 기술을 평가하는 기준을 알아본다.","차세대 배터리 기술","오지안"],
+["세계","국제기구는 세계 문제를 어떻게 다룰까","국제기구는 국가 간 협의와 공동 기준 마련, 인도적 지원 등을 수행한다. 권한과 재정, 회원국의 이해관계에 따라 역할과 한계가 달라진다.","국제기구의 기능과 현실적인 한계를 정리했다.","국제기구 역할","문채원"],
+["세계","세계 공급망은 왜 서로 연결되어 있을까","제품 하나에도 여러 국가의 원료와 부품, 기술, 물류가 연결된다. 효율적인 분업은 비용을 낮추지만 위기 상황에서는 취약성이 드러날 수 있다.","글로벌 공급망의 구조와 회복력을 설명한다.","글로벌 공급망","강태민"],
+["세계","에너지 전환에서 원자력과 재생에너지의 쟁점","에너지 정책은 온실가스 배출, 안정적인 전력 공급, 비용, 안전, 폐기물과 입지 문제를 함께 고려해야 한다.","에너지원별 장단점을 비교할 때 필요한 관점을 제시한다.","에너지 전환 원자력 재생에너지","이서아"],
+["스포츠","스포츠 데이터 분석은 경기 전략을 어떻게 바꿀까","선수 움직임과 패스, 슈팅 위치 등 다양한 데이터를 분석하면 전술과 훈련 계획을 세우는 데 도움을 줄 수 있다. 숫자는 경기 맥락과 함께 해석해야 한다.","스포츠 과학과 데이터 분석의 활용을 소개한다.","스포츠 데이터 분석 축구","정현우"],
+["스포츠","프로 구단의 유소년 육성 시스템","유소년 육성은 기술 훈련뿐 아니라 성장 단계에 맞는 지도와 학업, 심리적 안정, 부상 예방을 함께 고려해야 한다.","선수 육성 시스템의 주요 요소를 살펴본다.","유소년 축구 육성 시스템","윤가람"],
+["스포츠","대형 스포츠 이벤트가 지역사회에 남기는 것","국제 대회는 관광과 인프라에 기회를 줄 수 있지만 운영 비용과 사후 시설 활용도 함께 따져야 한다.","스포츠 이벤트의 경제·사회적 효과를 균형 있게 살펴본다.","스포츠 이벤트 지역 경제","장준서"],
+["문화","숏폼 콘텐츠가 영상 문법을 바꾸는 방식","짧은 영상은 빠른 전개와 강한 첫 장면을 중시한다. 플랫폼의 추천 구조와 시청자의 선택이 창작 방식에 미치는 영향을 살펴본다.","숏폼 콘텐츠의 특징과 미디어 환경 변화를 정리했다.","숏폼 콘텐츠 미디어","조아린"],
+["문화","K-콘텐츠의 세계 확산을 만드는 요소","작품의 완성도뿐 아니라 자막과 더빙, 플랫폼 유통, 팬 커뮤니티, 문화적 맥락이 해외 확산에 영향을 준다.","콘텐츠가 국경을 넘어 소비되는 과정을 살펴본다.","한국 콘텐츠 글로벌","신도경"],
+["문화","박물관은 디지털 기술로 어떻게 달라질까","디지털 아카이브와 가상 전시, 실감형 기술은 문화유산에 접근하는 방식을 넓힌다. 원본 보존과 정보의 정확성도 함께 중요하다.","디지털 기술이 전시와 보존에 주는 변화를 알아본다.","박물관 디지털 전시","백예린"],
+["문화","독서는 왜 여전히 중요한 미디어일까","책은 긴 호흡으로 생각을 연결하고 복잡한 주제를 따라가는 경험을 제공한다. 종이책과 전자책, 오디오북은 서로 다른 방식으로 읽기를 확장한다.","독서 경험의 가치와 새로운 읽기 방식을 소개한다.","독서 문화 미디어","김도윤"],
+["과학·IT","로봇은 어떻게 주변 환경을 인식할까","로봇은 카메라와 거리 센서, 관성 센서 등으로 주변 정보를 모으고 이를 바탕으로 위치와 움직임을 추정한다. 인식의 정확도는 환경과 센서 조건에 영향을 받는다.","로봇 인지 기술의 기본 구조를 설명한다.","로봇 센서 자율주행","최서율"],
+["경제","환율이 오르면 어떤 일이 생길까","환율 변화는 수입 가격과 해외여행 비용, 수출 기업의 수익성 등에 서로 다른 영향을 준다. 통화와 거래 구조에 따라 효과가 달라질 수 있다.","환율의 의미와 경제 주체별 영향을 살펴본다.","환율 경제 영향","배준혁"],
+["사회","가짜 뉴스와 오정보를 구별하는 습관","출처와 작성 시점, 원자료, 다른 매체의 교차 보도를 확인하면 잘못된 정보에 휩쓸릴 가능성을 줄일 수 있다. 제목만 공유하지 않는 태도도 중요하다.","온라인 정보를 확인하는 기본 절차를 정리했다.","가짜뉴스 팩트체크","이채민"],
+["세계","기후 협약은 국가들의 행동을 어떻게 이끌까","국제 기후 협약은 공동 목표와 국가별 계획, 보고·점검 체계를 통해 협력을 촉진한다. 실제 감축 성과는 각국의 정책 실행에 달려 있다.","국제 기후 협력의 구조와 과제를 살펴본다.","국제 기후 협약","정다은"],
+["스포츠","선수의 회복과 스포츠 과학","훈련 성과는 운동 강도뿐 아니라 휴식과 수면, 영양, 개인별 회복 상태에 영향을 받는다. 과학적 측정은 무리한 훈련을 피하고 지속 가능한 성장을 돕는다.","회복 관리가 경기력과 건강에 중요한 이유를 설명한다.","스포츠 과학 회복 훈련","한도겸"],
+["정치","지방자치가 지역의 변화를 만드는 방식","지방자치단체는 지역의 교통과 복지, 교육 환경, 도시계획 등 주민 생활과 가까운 정책을 담당한다. 주민 참여와 예산 감시가 중요하다.","지역 정책이 결정되고 평가되는 과정을 알아본다.","지방자치 주민 참여","오수빈"],
+["문화","음악 산업에서 스트리밍 데이터의 역할","재생 횟수와 청취 패턴은 유통과 홍보 전략에 활용되지만, 숫자만으로 음악의 가치나 대중의 취향 전체를 설명할 수는 없다.","음악 플랫폼 데이터의 활용과 해석상 주의점을 다룬다.","음악 스트리밍 산업","유지호"]
+];
+const categories=["전체","정치","경제","사회","과학·IT","세계","스포츠","문화"];
+let active="전체", query="", saved=JSON.parse(localStorage.getItem("briefSaved")||"[]");
+const grid=document.getElementById("newsGrid"), savedGrid=document.getElementById("savedGrid");
+const filters=document.getElementById("filters");
+filters.innerHTML=categories.map((c,i)=>`<button class="filter ${i===0?"active":""}" data-cat="${c}">${c}</button>`).join("");
+const safe=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function googleUrl(s){return "https://search.naver.com/search.naver?where=news&query="+encodeURIComponent(s)}
+function card(story,index){const [cat,title,body,desc,term,author]=story;const isSaved=saved.includes(index);return `<article class="story"><div class="story-top"><span class="category">${safe(cat)}</span><span class="kind">뉴스 주제</span></div><h3>${safe(title)}</h3><p class="summary">${safe(desc)}</p><div class="story-bottom"><span class="byline">시선뉴스 가상 에디터 · ${safe(author)}</span><div class="story-actions"><button class="save ${isSaved?"saved":""}" data-save="${index}" aria-label="스크랩">${isSaved?"★":"☆"}</button><button class="read" data-read="${index}">자세히 보기 ↗</button></div></div></article>`}
+function render(){let list=stories.map((s,i)=>({...s,i})).filter(x=>(active==="전체"||x[0]===active)&&x.join(" ").toLowerCase().includes(query.toLowerCase()));const sort=document.getElementById("sort").value;if(sort==="title")list.sort((a,b)=>a[1].localeCompare(b[1],"ko"));if(sort==="category")list.sort((a,b)=>a[0].localeCompare(b[0],"ko"));grid.innerHTML=list.length?list.map(x=>card(x,x.i)).join(""):`<div class="empty">검색 결과가 없어. 다른 키워드로 찾아봐.</div>`;document.getElementById("count").textContent=`${list.length}개의 주제`;const savedItems=saved.map(i=>stories[i]?card(stories[i],i):"").filter(Boolean);savedGrid.innerHTML=savedItems.length?savedItems.join(""):`<div class="empty">아직 스크랩한 주제가 없어.<br>마음에 드는 카드의 ☆를 눌러 저장해 봐.</div>`}
+filters.addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;active=b.dataset.cat;filters.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});
+document.getElementById("search").addEventListener("input",e=>{query=e.target.value.trim();render()});
+document.getElementById("sort").addEventListener("change",render);
+document.addEventListener("click",e=>{const saveBtn=e.target.closest("[data-save]");if(saveBtn){const i=Number(saveBtn.dataset.save);saved=saved.includes(i)?saved.filter(x=>x!==i):[...saved,i];localStorage.setItem("briefSaved",JSON.stringify(saved));render();return}const readBtn=e.target.closest("[data-read]");if(readBtn)openStory(Number(readBtn.dataset.read))});
+function openStory(i){const s=stories[i];document.getElementById("modalCategory").textContent=s[0]+" · 뉴스 주제";document.getElementById("modalTitle").textContent=s[1];document.getElementById("modalMeta").textContent=`시선뉴스 가상 에디터 ${s[5]} · 편집용 설명 콘텐츠`;document.getElementById("modalBody").textContent=s[2]+"\n\n이 주제를 더 정확하게 이해하려면 다음 질문을 함께 확인해 보세요.\n\n• 이 설명을 뒷받침하는 원자료와 통계는 무엇일까?\n• 서로 다른 관점의 보도는 어떤 차이를 보일까?\n• 정보가 작성된 시점과 현재 상황은 같은가?\n\nBRIEF는 주제의 맥락을 파악하기 위한 출발점입니다. 최신 사건이나 수치, 구체적인 사실은 관련 보도를 통해 교차 확인하는 것이 좋습니다.";document.getElementById("modalExternal").href=googleUrl(s[4]);document.getElementById("modalBackdrop").classList.add("open");document.body.style.overflow="hidden"}
+function closeModal(){document.getElementById("modalBackdrop").classList.remove("open");document.body.style.overflow=""}
+document.getElementById("modalClose").addEventListener("click",closeModal);document.getElementById("modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+document.getElementById("topSearch").addEventListener("click",()=>{document.getElementById("search").focus();window.scrollTo({top:document.getElementById("latest").offsetTop-90,behavior:"smooth"})});
+document.getElementById("menuBtn").addEventListener("click",()=>{document.getElementById("latest").scrollIntoView({behavior:"smooth"})});
+document.getElementById("today").textContent=new Intl.DateTimeFormat("ko-KR",{year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(new Date());
+render();
+</script>
+</body></html>
